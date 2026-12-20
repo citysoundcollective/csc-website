@@ -1,0 +1,24 @@
+{
+  "name": "csc-website",
+  "private": true,
+  "version": "0.0.0",
+  "description": "City Sound Collective website: static HTML/CSS on Cloudflare Workers",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "check:html": "html-validate \"public/**/*.html\"",
+    "check:copy": "node scripts/check-copy.mjs",
+    "check:sizes": "node scripts/check-sizes.mjs",
+    "check:links": "linkinator public --recurse --skip \"^https://(media\\\\.)?citysoundcollective\\\\.com\"",
+    "check": "npm run check:html && npm run check:copy && npm run check:sizes && npm run check:links",
+    "test:e2e": "playwright test",
+    "qa": "npm run check && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "html-validate": "^11.29.0",
+    "linkinator": "^8.1.0",
+    "wrangler": "^4.176.0"
+  }
+}

@@ -1,0 +1,26 @@
+name: qa
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cloudflare Workers Builds deploys the site; this workflow only checks it.
+# It runs the fast static checks. The browser tests (npm run test:e2e) run
+# locally before a pull request: installing Playwright's browsers on a runner
+# takes longer than the rest of this job put together.
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run check
