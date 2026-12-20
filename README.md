@@ -39,6 +39,12 @@ npm run dev                               # http://localhost:8788
 
 `tests/media.spec.mjs` checks the live R2 URL, so it fails if the track is missing or served wrongly, wherever the tests run.
 
+To run the browser tests against a deployed copy (a pull request's preview URL, or production) instead of a local server, set `BASE_URL`:
+
+```sh
+BASE_URL=https://citysoundcollective.com npm run test:e2e
+```
+
 ## Audio: Cloudflare R2
 
 Tracks live in the `csc-media` R2 bucket and are served from `https://media.citysoundcollective.com/`. Masters (WAV) stay in Google Drive; only the mastered MP3 is uploaded.
