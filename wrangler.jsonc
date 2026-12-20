@@ -1,0 +1,11 @@
+{
+  // A static-assets-only Worker: no code runs, Cloudflare serves public/ as is,
+  // applying public/_headers and public/_redirects.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "csc-website",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

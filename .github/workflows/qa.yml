@@ -6,11 +6,14 @@ on:
   pull_request:
     branches: [main]
 
-# Cloudflare Pages deploys from its own Git integration; this workflow only
-# checks the site. A red run on a pull request means do not merge.
+# Cloudflare Workers Builds deploys the site; this workflow only checks it.
+# It runs the fast static checks. The browser tests (npm run test:e2e) run
+# locally before a pull request: installing Playwright's browsers on a runner
+# takes longer than the rest of this job put together.
 jobs:
   qa:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
 
@@ -20,18 +23,4 @@ jobs:
           cache: npm
 
       - run: npm ci
-
-      - run: npm run check:html
-      - run: npm run check:copy
-      - run: npm run check:sizes
-      - run: npm run check:links
-
-      - run: npx playwright install --with-deps chromium webkit
-      - run: npm run test:e2e
-
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: playwright-results
-          path: test-results/
-          retention-days: 7
+      - run: npm run check

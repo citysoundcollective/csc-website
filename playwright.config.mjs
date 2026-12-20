@@ -14,10 +14,10 @@ export default defineConfig({
     { name: "desktop-chrome", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile-safari", use: { ...devices["iPhone 14"] } },
   ],
-  // wrangler serves public/ the way Cloudflare Pages does, so _headers,
+  // wrangler serves public/ the way the deployed Worker does, so _headers,
   // _redirects and the 404 page are exercised. A plain static server ignores them.
   webServer: {
-    command: `npx wrangler pages dev public --port ${PORT}`,
+    command: `npx wrangler dev --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     env: { WRANGLER_SEND_METRICS: "false" },

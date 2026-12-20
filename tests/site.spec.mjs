@@ -117,7 +117,7 @@ test.describe("response headers", () => {
     expect(headers["cache-control"]).toBe("public, max-age=0, must-revalidate");
   });
 
-  // Pages joins the values of every rule that matches a path, so without the
+  // Cloudflare joins the values of every rule that matches a path, so without the
   // "! Cache-Control" lines in _headers these would carry both policies.
   for (const [path, expected] of [
     ["/fonts/montserrat-600.woff2", "public, max-age=31536000, immutable"],

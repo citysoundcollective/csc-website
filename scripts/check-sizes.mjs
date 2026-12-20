@@ -1,7 +1,7 @@
-// Fails when public/ holds something Cloudflare Pages would reject or should
+// Fails when public/ holds something Cloudflare would reject or should
 // never serve.
 //
-// Pages refuses a deploy with any file over 25 MiB or more than 20,000 files.
+// Cloudflare refuses static assets over 25 MiB per file or 20,000 files.
 // The old PHP site kept 50 MB Photoshop files next to the pages, so design
 // sources, masters and server-side code are refused outright: audio belongs
 // in the R2 bucket (see README), sources in Google Drive.
@@ -24,12 +24,12 @@ const files = allFiles(ROOT);
 const problems = [];
 
 if (files.length > MAX_FILES) {
-  problems.push(`${files.length} files in ${ROOT}/; Cloudflare Pages allows ${MAX_FILES}.`);
+  problems.push(`${files.length} files in ${ROOT}/; Cloudflare allows ${MAX_FILES}.`);
 }
 for (const file of files) {
   const { size } = statSync(file);
   if (size > MAX_FILE_BYTES) {
-    problems.push(`${file} is ${(size / 1024 / 1024).toFixed(1)} MiB; Cloudflare Pages rejects files over 25 MiB.`);
+    problems.push(`${file} is ${(size / 1024 / 1024).toFixed(1)} MiB; Cloudflare rejects files over 25 MiB.`);
   }
   if (FORBIDDEN.has(extname(file).toLowerCase())) {
     problems.push(`${file} should not be deployed. Put audio in the R2 bucket and design sources in Google Drive.`);

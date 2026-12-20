@@ -2,16 +2,17 @@
   "name": "csc-website",
   "private": true,
   "version": "0.0.0",
-  "description": "City Sound Collective website: static HTML/CSS on Cloudflare Pages",
+  "description": "City Sound Collective website: static HTML/CSS on Cloudflare Workers",
   "type": "module",
   "scripts": {
-    "dev": "wrangler pages dev public --port 8788",
+    "dev": "wrangler dev --port 8788",
     "check:html": "html-validate \"public/**/*.html\"",
-    "check:links": "linkinator public --recurse --skip \"^https://(media\\\\.)?citysoundcollective\\\\.com\"",
     "check:copy": "node scripts/check-copy.mjs",
     "check:sizes": "node scripts/check-sizes.mjs",
+    "check:links": "linkinator public --recurse --skip \"^https://(media\\\\.)?citysoundcollective\\\\.com\"",
+    "check": "npm run check:html && npm run check:copy && npm run check:sizes && npm run check:links",
     "test:e2e": "playwright test",
-    "qa": "npm run check:html && npm run check:copy && npm run check:sizes && npm run check:links && npm run test:e2e"
+    "qa": "npm run check && npm run test:e2e"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
