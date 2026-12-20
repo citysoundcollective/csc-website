@@ -1,0 +1,37 @@
+name: qa
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cloudflare Pages deploys from its own Git integration; this workflow only
+# checks the site. A red run on a pull request means do not merge.
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run check:html
+      - run: npm run check:copy
+      - run: npm run check:sizes
+      - run: npm run check:links
+
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:e2e
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
